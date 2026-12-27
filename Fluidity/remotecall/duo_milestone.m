@@ -834,7 +834,7 @@ static uint64_t RCComputeThreadStateJOPHash(
 static BOOL krw_duo_pac_self_test(uint64_t *signedValue, NSError **error) {
     if (!krw_duo_remotecall_milestone_is_supported()) {
         if (error) *error = RCError(1,
-            @"RemoteCall PAC self-test requires an exact supported x1 build");
+            @"RemoteCall PAC self-test requires an exact supported build");
         return NO;
     }
     uint64_t value = UINT64_C(0x401);
@@ -2474,7 +2474,7 @@ static BOOL RCRunDuoRemoteCall(const RCDuoAnimSpeedOptions *animOptions,
     static const char *const requestedTargetName = "SpringBoard";
     if (!krw_duo_remotecall_milestone_is_supported()) {
         if (error) *error = RCError(1,
-            @"RemoteCall milestone requires an exact supported x1 build");
+            @"RemoteCall milestone requires an exact supported build");
         return NO;
     }
     // An arm64 slice can execute PACIA as a no-op on this device. Reject it
