@@ -7,15 +7,6 @@ on:
       - iphone17,2-24a446
 
 jobs:
-  probe-macos:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-13, macos-14, macos-15, macos-15-intel, macos-26, macos-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - run: sw_vers; xcodebuild -version || true
-
   build:
     runs-on: macos-15
     steps:

@@ -277,13 +277,18 @@ private struct LogView: View {
             .navigationTitle("Fluidity Log")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") {
-                        dismiss()
-                    }
-                }
+                doneToolbar
             }
             .onAppear(perform: loadLog)
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var doneToolbar: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarTrailing) {
+            Button("Done") {
+                dismiss()
+            }
         }
     }
 
