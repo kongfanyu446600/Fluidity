@@ -7,6 +7,11 @@ on:
       - iphone17,2-24a446
 
 jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "runner probe ok"
+
   build:
     runs-on: macos-15
     steps:
